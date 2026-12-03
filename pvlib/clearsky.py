@@ -245,7 +245,10 @@ def _interpolate_turbidity(lts, time):
 
     isleap = time_utc.is_leap_year
 
-    dayofyear = time_utc.day_of_year
+    # _calendar_month_middles counts days elapsed since Jan 1 00:00, while
+    # day_of_year is 1-indexed. Use the middle of each day (day_of_year - 0.5)
+    # so both are on the same scale.
+    dayofyear = time_utc.day_of_year - 0.5
     days_leap = _calendar_month_middles(2016)
     days_no_leap = _calendar_month_middles(2015)
 

@@ -193,7 +193,7 @@ def test_lookup_linke_turbidity():
     # expect same value on 2014-06-24 0000 and 1200, and
     # diff value on 2014-06-25
     expected = pd.Series(
-        np.array([3.11803278689, 3.11803278689, 3.13114754098]), index=times
+        np.array([3.11147540984, 3.11147540984, 3.12459016393]), index=times
     )
     out = clearsky.lookup_linke_turbidity(times, 32.125, -110.875)
     assert_series_equal(expected, out)
@@ -205,7 +205,7 @@ def test_lookup_linke_turbidity_leapyear():
     # expect same value on 2016-06-24 0000 and 1200, and
     # diff value on 2016-06-25
     expected = pd.Series(
-        np.array([3.11803278689, 3.11803278689, 3.13114754098]), index=times
+        np.array([3.11147540984, 3.11147540984, 3.12459016393]), index=times
     )
     out = clearsky.lookup_linke_turbidity(times, 32.125, -110.875)
     assert_series_equal(expected, out)
@@ -226,7 +226,7 @@ def test_lookup_linke_turbidity_months():
                           freq='1MS', tz='America/Phoenix',
                           ) - pd.Timedelta(days=1)
     expected = pd.Series(
-        np.array([2.89918032787, 2.97540983607, 3.19672131148]), index=times
+        np.array([2.89754098361, 2.97459016393, 3.19016393443]), index=times
     )
     out = clearsky.lookup_linke_turbidity(times, 32.125, -110.875)
     assert_series_equal(expected, out)
@@ -237,8 +237,21 @@ def test_lookup_linke_turbidity_months_leapyear():
                           freq='1MS', tz='America/Phoenix',
                           ) - pd.Timedelta(days=1)
     expected = pd.Series(
-        np.array([2.89918032787, 2.97540983607, 3.19672131148]), index=times
+        np.array([2.89754098361, 2.97459016393, 3.19016393443]), index=times
     )
+    out = clearsky.lookup_linke_turbidity(times, 32.125, -110.875)
+    assert_series_equal(expected, out)
+
+
+def test_lookup_linke_turbidity_month_middles():
+    # GH 2287: on the middle day of a month the interpolated value
+    # should equal that month's tabulated value
+    times = pd.DatetimeIndex([
+        '2014-01-16', '2014-03-16', '2014-07-16', '2014-12-16',
+        '2016-02-15', '2016-08-16', '2016-10-16',
+    ]).tz_localize('UTC')
+    expected = clearsky.lookup_linke_turbidity(times, 32.125, -110.875,
+                                               interp_turbidity=False)
     out = clearsky.lookup_linke_turbidity(times, 32.125, -110.875)
     assert_series_equal(expected, out)
 

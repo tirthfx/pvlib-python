@@ -27,6 +27,10 @@ Bug fixes
 * Document the URL default :py:func:`pvlib.iotools.get_acis_station_data` actually
   uses. Its docstring named the GridData endpoint; should be StnData.
   (:pull:`2950`)
+* :py:func:`pvlib.clearsky.lookup_linke_turbidity` now interpolates the
+  monthly values at the middle of each day, so the value on a month's middle
+  day matches the tabulated monthly value. Previously each day was
+  evaluated at its end, half a day late. (:issue:`2287`, :pull:`xxxx`)
 
 Enhancements
 ~~~~~~~~~~~~
@@ -88,6 +92,7 @@ Contributors
 * :ghuser:`mmporong`
 * :ghuser:`bfs2021`
 * :ghuser:`xiajiahang`
+* :ghuser:`tirthfx`
 * Jakub Krasuski (:ghuser:`Blizzeq`)
 * :ghuser:`G26karthik`
 * Dylan Pulver (:ghuser:`dylanpulver`)
